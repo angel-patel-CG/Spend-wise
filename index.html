@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SpendWise | Personal Finance</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">S</span> SpendWise</a>
+      <p class="side-label">OVERVIEW</p>
+      <button class="nav active" data-page="dashboard"><span>▦</span> Dashboard</button>
+      <button class="nav" data-page="transactions"><span>↕</span> Transactions</button>
+      <button class="nav" data-page="budgets"><span>◷</span> Budgets</button>
+      <button class="nav" data-page="goals"><span>◎</span> Savings goals</button>
+      <button class="nav" data-page="analytics"><span>▥</span> Analytics</button>
+      <div class="side-bottom">
+        <button class="nav" id="themeBtn"><span>◐</span> Light / dark mode</button>
+        <div class="side-note"><span class="tiny-dot"></span> Your money, clearly.</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">PERSONAL FINANCE</p>
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+        <div class="top-actions">
+          <span class="date-chip" id="today"></span>
+          <button class="avatar" title="Profile">A</button>
+        </div>
+      </header>
+
+      <section class="page" id="dashboardPage">
+        <div class="welcome-row">
+          <div><h2>Good day, Alex <span>✦</span></h2><p class="muted">Here is your financial overview.</p></div>
+          <button class="primary" id="openAdd">＋ Add transaction</button>
+        </div>
+        <div class="stats">
+          <article class="stat-card green-card"><p>NET BALANCE</p><h2 id="balance">₹0</h2><small>Income minus expenses</small></article>
+          <article class="stat-card"><p>MONTHLY INCOME</p><h2 id="income">₹0</h2><small class="positive">Money received</small></article>
+          <article class="stat-card"><p>TOTAL SPENT</p><h2 id="spent">₹0</h2><small class="negative">Money spent</small></article>
+          <article class="stat-card"><p>MONTHLY BUDGET</p><h2 id="budgetTotal">₹0</h2><small>All category budgets</small></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel chart-panel">
+            <div class="panel-head"><div><h3>Cash flow</h3><p class="muted">Income and expenses by month</p></div><span class="tag">6 months</span></div>
+            <div class="legend"><span><i class="dot income-dot"></i>Income</span><span><i class="dot expense-dot"></i>Expenses</span></div>
+            <div class="chart" id="cashChart"><div class="chart-empty">Add transactions to see your chart.</div></div>
+          </article>
+          <article class="panel budget-panel">
+            <div class="panel-head"><div><h3>Budget overview</h3><p class="muted">Spending by category</p></div><button class="text-btn" data-go="budgets">View all →</button></div>
+            <div id="budgetPreview" class="budget-preview"></div>
+          </article>
+          <article class="panel transactions-panel">
+            <div class="panel-head"><div><h3>Recent transactions</h3><p class="muted">Your latest activity</p></div><button class="text-btn" data-go="transactions">View all →</button></div>
+            <div id="recentList"></div>
+          </article>
+          <article class="panel goals-panel">
+            <div class="panel-head"><div><h3>Savings goals</h3><p class="muted">Keep moving forward</p></div><button class="text-btn" data-go="goals">View all →</button></div>
+            <div id="goalPreview"></div>
+          </article>
+        </div>
+        <article class="panel tip-panel"><span class="tip-icon">✦</span><div><h3>Smart spending tip</h3><p id="smartTip">Add your transactions to receive simple spending insights.</p></div></article>
+      </section>
+
+      <section class="page hidden" id="transactionsPage">
+        <div class="section-head"><div><h2>Transactions</h2><p class="muted">Add, search, edit, or remove your money activity.</p></div><button class="primary" id="openAdd2">＋ Add transaction</button></div>
+        <article class="panel">
+          <div class="filters">
+            <input id="searchInput" type="search" placeholder="Search description or category">
+            <select id="typeFilter"><option value="all">All types</option><option value="income">Income</option><option value="expense">Expense</option></select>
+            <select id="categoryFilter"><option value="all">All categories</option></select>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>Transaction</th><th>Category</th><th>Date</th><th>Type</th><th class="right">Amount</th><th>Actions</th></tr></thead><tbody id="transactionRows"></tbody></table></div>
+          <p class="muted table-foot" id="transactionCount"></p>
+          <button class="secondary" id="exportBtn">Export transactions as CSV</button>
+        </article>
+      </section>
+
+      <section class="page hidden" id="budgetsPage">
+        <div class="section-head"><div><h2>Monthly budgets</h2><p class="muted">Set a limit for each spending category.</p></div></div>
+        <article class="panel">
+          <form id="budgetForm" class="inline-form">
+            <label>Category<select id="budgetCategory"></select></label>
+            <label>Monthly limit (₹)<input id="budgetAmount" type="number" min="1" placeholder="e.g. 5000" required></label>
+            <button class="primary" type="submit">Save budget</button>
+          </form>
+          <div class="budget-list" id="budgetList"></div>
+        </article>
+      </section>
+
+      <section class="page hidden" id="goalsPage">
+        <div class="section-head"><div><h2>Savings goals</h2><p class="muted">Create goals and track your progress.</p></div></div>
+        <article class="panel">
+          <form id="goalForm" class="inline-form">
+            <label>Goal name<input id="goalName" type="text" placeholder="e.g. New laptop" required></label>
+            <label>Target amount (₹)<input id="goalTarget" type="number" min="1" placeholder="Target" required></label>
+            <label>Saved amount (₹)<input id="goalSaved" type="number" min="0" placeholder="0" value="0" required></label>
+            <button class="primary" type="submit">Add goal</button>
+          </form>
+          <div class="goal-list" id="goalList"></div>
+        </article>
+      </section>
+
+      <section class="page hidden" id="analyticsPage">
+        <div class="section-head"><div><h2>Analytics</h2><p class="muted">Understand where your money goes.</p></div></div>
+        <div class="stats"><article class="stat-card"><p>TOP SPENDING CATEGORY</p><h2 id="topCategory">—</h2><small>Based on expenses</small></article><article class="stat-card"><p>AVERAGE EXPENSE</p><h2 id="averageExpense">₹0</h2><small>Per expense entry</small></article><article class="stat-card"><p>SAVINGS RATE</p><h2 id="savingRate">0%</h2><small>Income saved</small></article></div>
+        <article class="panel"><div class="panel-head"><div><h3>Expense categories</h3><p class="muted">Your current spending breakdown</p></div></div><div id="categoryChart" class="category-chart"></div></article>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal hidden" id="transactionModal">
+    <div class="modal-card">
+      <div class="panel-head"><div><h2 id="modalTitle">Add transaction</h2><p class="muted">Enter the transaction details.</p></div><button class="close-btn" id="closeModal">×</button></div>
+      <form id="transactionForm">
+        <label>Description<input id="description" type="text" placeholder="e.g. Grocery shopping" required></label>
+        <div class="form-row"><label>Type<select id="transactionType"><option value="expense">Expense</option><option value="income">Income</option></select></label><label>Amount (₹)<input id="amount" type="number" min="1" step="0.01" placeholder="0.00" required></label></div>
+        <div class="form-row"><label>Category<select id="transactionCategory" required></select></label><label>Date<input id="transactionDate" type="date" required></label></div>
+        <label class="check-label"><input id="recurring" type="checkbox"> Repeat monthly</label>
+        <button class="primary full" type="submit">Save transaction</button>
+      </form>
+    </div>
+  </div>
+  <div class="toast hidden" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
